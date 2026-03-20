@@ -1,0 +1,27 @@
+#keyboard {
+  display: flex;
+  position: relative;
+}
+
+.white {
+  box-sizing: border-box;
+  width: 22.5px;
+  height: 150px;
+  background-color: white;
+  border: 1px solid black;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.black {
+  position: absolute;
+  width: 14px;
+  height: 95px;
+  background-color: black;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.active {
+  background: red;
+}
