@@ -30,47 +30,18 @@
     }
   }
 
-  function setBlackKeyPosition(noteIndex, octave, is61Key, key) {
-    if (is61Key) {
-      const base = (octave - 3) * 157.5;
-      switch (noteIndex) {
-        case 1:
-          key.style.left = `${base + 13}px`;
-          break;
-        case 3:
-          key.style.left = `${base + 40}px`;
-          break;
-        case 6:
-          key.style.left = `${base + 79.5}px`;
-          break;
-        case 8:
-          key.style.left = `${base + 105.5}px`;
-          break;
-        case 10:
-          key.style.left = `${base + 131.5}px`;
-          break;
-      }
-    }
-    else {
-      const base = 45 + (octave - 2) * 157.5;
-      switch (noteIndex) {
-        case 1:
-          key.style.left = `${base + 13}px`;
-          break;
-        case 3:
-          key.style.left = `${base + 40}px`;
-          break;
-        case 6:
-          key.style.left = `${base + 79.5}px`;
-          break;
-        case 8:
-          key.style.left = `${base + 105.5}px`;
-          break;
-        case 10:
-          key.style.left = `${base + 131.5}px`;
-          break;
-      }
-
+  function getBlackKeyLeft(noteIndex, base) {
+    switch (noteIndex) {
+      case 1:
+        return base + 13;
+      case 3:
+        return base + 40;
+      case 6:
+        return base + 79.5;
+      case 8:
+        return base + 105.5;
+      case 10:
+        return base + 131.5;
     }
   }
 
@@ -82,15 +53,24 @@
       const key = document.createElement("div");
       const noteIndex = i % 12;
       const octave = Math.floor(i / 12);
+      let base = 0;
 
       if (is61Key && (i < 36 || i > 96)) continue;
       key.dataset.note = i;
 
       if (whiteOrder.includes(noteIndex)) {
         key.classList.add("white");
-      } else {
+      }
+      else {
         key.classList.add("black");
-        setBlackKeyPosition(noteIndex, octave, is61Key, key);
+        if (is61Key) {
+          base = (octave - 3) * 157.5;
+        }
+        else {
+          base = 45 + (octave - 2) * 157.5;
+        }
+        const left = getBlackKeyLeft(noteIndex, base);
+        key.style.left = `${left}px`;
       }
       keyboard.appendChild(key);
     }
