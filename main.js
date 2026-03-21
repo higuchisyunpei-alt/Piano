@@ -30,7 +30,7 @@
     }
   }
 
-  function setBlackKeyPosition(noteIndex, octave, i, is61Key, key) {
+  function setBlackKeyPosition(noteIndex, octave, is61Key, key) {
     if (is61Key) {
       const base = (octave - 3) * 157.5;
       switch (noteIndex) {
@@ -70,9 +70,7 @@
           key.style.left = `${base + 131.5}px`;
           break;
       }
-      if (i === 22) {
-        key.style.left = "13px"
-      }
+
     }
   }
 
@@ -92,12 +90,12 @@
         key.classList.add("white");
       } else {
         key.classList.add("black");
-        setBlackKeyPosition(noteIndex, octave, i, is61Key, key);
+        setBlackKeyPosition(noteIndex, octave, is61Key, key);
       }
       keyboard.appendChild(key);
     }
   }
 
-  const is61Key = true;//81鍵盤ならfalse
+  const is61Key = false;//81鍵盤ならfalse
   generateKeyboard();
 }
